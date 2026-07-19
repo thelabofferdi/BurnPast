@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="fireGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#ff8800;stop-opacity:1" />
-      <stop offset="50%" style="stop-color:#ff4444;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#ff4444;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-
-  <!-- Flame shape -->
-  <path d="M256 32c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32zm0 160c-88.4 0-160 71.6-160 160 0 88.4 71.6 160 160 160s160-71.6 160-160c0-88.4-71.6-160-160-160zm0 256c-53 0-96-43-96-96s43-96 96-96 96 43 96 96-43 96-96 96z"
-        fill="url(#fireGradient)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs>
+<linearGradient id="bpGrad" x1="20" y1="12" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8A48"/><stop offset=".5" stop-color="#FF654F"/><stop offset="1" stop-color="#FF3D68"/>
+</linearGradient>
+</defs>
+<path d="M32.8 9C34.5 19.4 41.5 23 44.7 29.1C47.4 34.4 46.9 41.2 43.1 45.8C39.6 50.2 33.7 52.4 28.2 51C21.6 49.3 17.8 43.7 18.6 37.1C19.2 31.8 22.4 27.9 27.6 23.7C28.6 27.6 31 29.8 33.4 31.1C32.2 23.7 32.2 17.3 32.8 9Z" fill="url(#bpGrad)"/>
+<circle cx="31.8" cy="41.4" r="3.5" fill="#111216"/><path d="M31.8 44.5V53" stroke="#111216" stroke-width="4" stroke-linecap="round"/>
 </svg>

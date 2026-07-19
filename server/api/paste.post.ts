@@ -15,6 +15,7 @@ export default defineEventHandler(async (event): Promise<CreatePasteResponse> =>
   const body = await readLimitedJsonBody<CreatePasteRequest>(event, maxRequestBodySize)
   assertValidEncryptedPayload(body.encryptedContent, body.iv)
   assertPasswordFields(body.passwordHash, body.passwordSalt)
+  const revealTokenHash = assertRevealTokenHash(body.revealTokenHash)
 
   const ttlSeconds = normalizeTtl(body.expiresIn)
   const size = getPayloadSize(body.encryptedContent, body.iv)
@@ -38,6 +39,7 @@ export default defineEventHandler(async (event): Promise<CreatePasteResponse> =>
     passwordProtected,
     passwordHash: passwordProtected ? body.passwordHash : undefined,
     passwordSalt: passwordProtected ? body.passwordSalt : undefined,
+    revealTokenHash,
     size
   }
 

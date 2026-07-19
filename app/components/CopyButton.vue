@@ -12,7 +12,7 @@ const handleCopy = async () => {
 
 <template>
   <button type="button" class="secondary-action" @click="handleCopy">
-    <UIcon :name="copied ? 'i-lucide-check' : 'i-lucide-copy'" class="size-4" />
+    <BurnPastIcon :name="copied ? 'success' : 'copy'" :size="20" />
     <span>{{ copied ? 'Copied' : 'Copy' }}</span>
   </button>
 </template>

@@ -1,0 +1,26 @@
+{
+  "breakpoints": {
+    "mobileSm": 320,
+    "mobile": 375,
+    "mobileLg": 430,
+    "tablet": 768,
+    "desktop": 1180
+  },
+  "layout": {
+    "padding": 20,
+    "paddingSmall": 16,
+    "headerHeight": 64,
+    "buttonHeight": 54,
+    "controlHeight": 50,
+    "editorHeight": 190
+  },
+  "colors": {
+    "darkCanvas": "#121317",
+    "darkSurface": "#1B1D22",
+    "darkLine": "#2A2D34"
+  },
+  "safeArea": {
+    "top": "max(20px, env(safe-area-inset-top))",
+    "bottom": "max(20px, env(safe-area-inset-bottom))"
+  }
+}

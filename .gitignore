@@ -5,6 +5,10 @@ node_modules/
 .env.*
 !.env.example
 *.log
+!app/assets/icons/burnpast/*.svg
+!app/assets/brand/burnpast/*.svg
+!public/icon-192.png
+!public/icon-512.png
 .burnpast/
 .burnpaste/
 identity.json

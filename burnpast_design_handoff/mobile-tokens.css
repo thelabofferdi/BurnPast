@@ -1,0 +1,7 @@
+@import url('./tokens.css');
+:root{
+ --bp-mobile-pad:20px;--bp-mobile-header:64px;--bp-mobile-control:50px;
+ --bp-mobile-button:54px;--bp-mobile-editor:190px;
+ --bp-dark-canvas:#121317;--bp-dark-surface:#1B1D22;--bp-dark-line:#2A2D34;
+}
+@media(max-width:374px){:root{--bp-mobile-pad:16px;--bp-mobile-editor:165px}}

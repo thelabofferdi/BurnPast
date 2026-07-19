@@ -64,6 +64,15 @@ export const useCrypto = () => {
     return bytesToBase64Url(crypto.getRandomValues(new Uint8Array(16)))
   }
 
+  const generateRevealToken = (): string => {
+    return bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)))
+  }
+
+  const hashRevealToken = async (token: string): Promise<string> => {
+    const digest = await crypto.subtle.digest('SHA-256', textEncoder.encode(token))
+    return bytesToBase64Url(new Uint8Array(digest))
+  }
+
   const derivePasswordMaterial = async (password: string, salt: string): Promise<{
     verifier: string
     contentKeySalt: Uint8Array
@@ -117,6 +126,8 @@ export const useCrypto = () => {
     encrypt,
     decrypt,
     generatePasswordSalt,
+    generateRevealToken,
+    hashRevealToken,
     hashPassword,
     derivePasswordMaterial,
     derivePasswordProtectedKey

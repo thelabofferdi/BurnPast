@@ -8,6 +8,7 @@ const loading = ref(true)
 const error = ref('')
 const metadata = ref<PasteMetadata | null>(null)
 const encryptionKey = ref('')
+const revealToken = ref('')
 
 const loadSecret = async () => {
   const id = route.params.id as string
@@ -20,7 +21,9 @@ const loadSecret = async () => {
       return
     }
 
-    encryptionKey.value = hash
+    const [keyFragment, tokenFragment] = hash.split('.', 2)
+    encryptionKey.value = keyFragment
+    revealToken.value = tokenFragment || ''
     metadata.value = await getPasteMetadata(id)
   } catch (err: any) {
     const status = err?.statusCode || err?.response?.status
@@ -50,24 +53,29 @@ useHead({
 <template>
   <div class="reader-page">
     <div v-if="loading" class="state-panel">
-      <UIcon name="i-lucide-loader-2" class="size-8 animate-spin text-primary" />
-      <p>Loading secret</p>
+      <UIcon name="i-lucide-loader-2" class="size-8 animate-spin" />
+      <h1>Loading secret</h1>
+      <p>Checking the encrypted payload without touching the key in your URL.</p>
     </div>
 
     <div v-else-if="error" class="state-panel error-state">
-      <UIcon name="i-lucide-ban" class="size-9 text-danger" />
-      <h1>Unavailable</h1>
+      <div class="gone-mark">
+        <BurnPastIcon name="expired" :size="44" />
+      </div>
+      <h1>This secret is gone.</h1>
       <p>{{ error }}</p>
-      <NuxtLink to="/" class="secondary-action">
-        <UIcon name="i-lucide-plus" class="size-4" />
-        <span>New secret</span>
+      <NuxtLink to="/" class="gone-action">
+        <BurnPastIcon name="secret" :size="20" />
+        <span>Create a Secret</span>
       </NuxtLink>
+      <a href="https://github.com/thelabofferdi/BurnPast#readme" target="_blank" rel="noreferrer" class="learn-link">Learn more</a>
     </div>
 
     <PasteViewer
       v-else-if="metadata && encryptionKey"
       :metadata="metadata"
       :encryption-key="encryptionKey"
+      :reveal-token="revealToken"
       @cancel="navigateTo('/')"
     />
   </div>

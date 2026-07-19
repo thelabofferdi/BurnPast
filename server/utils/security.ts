@@ -13,6 +13,10 @@ export const hashJson = (value: unknown): string => {
   return createHash('sha256').update(JSON.stringify(value)).digest('base64url')
 }
 
+export const hashString = (value: string): string => {
+  return createHash('sha256').update(value).digest('base64url')
+}
+
 export const assertRequestBodySize = (event: H3Event, maxBytes: number): void => {
   const rawLength = getHeader(event, 'content-length')
   if (!rawLength) return

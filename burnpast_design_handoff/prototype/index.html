@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BurnPast — Desktop reference</title>
+<link rel="icon" href="../assets/logo/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+<header class="header">
+  <a class="brand" href="#"><img src="../assets/logo/burnpast-mark.svg" alt=""><span><b>BurnPast</b><small>Private by design.</small></span></a>
+  <nav><a href="#">Features</a><a href="#">Security</a><a href="#">Docs</a><a href="#">Pricing</a><a href="#">GitHub ↗</a></nav>
+  <div class="actions"><button class="icon-btn" aria-label="Toggle theme">☼</button><button class="open">Open App</button></div>
+</header>
+
+<main class="hero">
+<section class="manifest">
+  <h1>Share secrets.<br><em>Not trust.</em></h1>
+  <p class="lead">Client-side encrypted. Burn after reading.<br>Beautifully simple.</p>
+  <div class="cta-row"><button class="primary">Create a secret <span>→</span></button><button class="secondary">View on GitHub ⬢</button></div>
+  <div class="proofs">
+    <article><span>▣</span><b>End-to-end<br>encryption</b><small>Your data is encrypted<br>in your browser.</small></article>
+    <article><span>♨</span><b>Burn after<br>reading</b><small>Secrets disappear<br>after they’re read.</small></article>
+    <article><span>◇</span><b>No tracks.<br>No logs.</b><small>We don’t store<br>what you share.</small></article>
+    <article><span>⚿</span><b>You own<br>the key</b><small>Only you can<br>unlock your secret.</small></article>
+  </div>
+  <div class="security-note"><span>◇</span><div><b>Security is our priority</b><small>BurnPast is open source and fully auditable.<br>Your trust is earned, not assumed.</small></div></div>
+</section>
+
+<section class="panel">
+  <div class="panel-title"><span class="pencil">⌁</span><div><h2>Create a secret</h2><p>Everything is encrypted locally before upload.</p></div></div>
+  <div class="panel-grid">
+    <form>
+      <label>Your secret</label>
+      <div class="editor"><textarea placeholder="Paste your secret here…"></textarea><span class="hint">Only you own the key.</span><span class="count">0 / 64 KB</span></div>
+      <fieldset><legend>Expires after</legend><div class="segments"><button type="button">5m</button><button class="active" type="button">1h</button><button type="button">1d</button><button type="button">7d</button><button type="button">30d</button></div><small>The secret will be permanently deleted after it expires.</small></fieldset>
+      <div class="row"><div><b>Burn after reading</b><small>Delete the secret immediately after it’s viewed.</small></div><button type="button" class="switch" aria-pressed="true"><i></i></button></div>
+      <div class="password"><label>Password <span>(optional)</span></label><div><span>▣</span><input placeholder="Add another layer of protection"><button type="button">◉</button></div></div>
+      <button class="submit" type="button">▣ &nbsp; Create Secure Link</button>
+      <p class="trust">◇ &nbsp; Your key is never stored on our servers.</p>
+    </form>
+    <aside>
+      <article><span class="coral">⚿</span><div><b>Key</b><p>A unique decryption key is generated in your browser. It never leaves your device.</p></div></article>
+      <article><span class="green">◇</span><div><b>Payload</b><p>Your secret is encrypted with AES-256-GCM before being uploaded.</p></div></article>
+      <article><span class="purple">♨</span><div><b>Reveal</b><p>The secret can only be decrypted with your key. After reading, it’s gone.</p></div></article>
+      <button class="how">ⓘ &nbsp; How it works <span>Learn more →</span></button>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 BurnPast</span><span>Open source. Private by design. Built for everyone.</span><span>Privacy&nbsp;&nbsp;&nbsp; Terms&nbsp;&nbsp;&nbsp; Security&nbsp;&nbsp;&nbsp; Contact</span></footer>
+</div>
+</body>
+</html>

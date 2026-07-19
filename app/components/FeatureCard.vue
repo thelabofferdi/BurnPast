@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { BurnPastIconName } from '~/utils/burnPastIcons'
+
 defineProps<{
   title: string
   description: string
-  icon: string
+  icon: BurnPastIconName
   color?: 'primary' | 'success' | 'secondary'
 }>()
 
@@ -19,7 +21,7 @@ const colorClasses = {
       class="w-11 h-11 rounded-lg flex items-center justify-center mb-5"
       :class="colorClasses[color || 'primary']"
     >
-      <UIcon :name="icon" class="text-xl" />
+      <BurnPastIcon :name="icon" :size="24" />
     </div>
     <h3 class="text-lg font-bold mb-3 text-text-primary">{{ title }}</h3>
     <p class="text-text-secondary text-sm leading-relaxed">{{ description }}</p>

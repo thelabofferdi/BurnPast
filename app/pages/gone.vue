@@ -10,13 +10,16 @@ useHead({
 <template>
   <div class="reader-page">
     <section class="state-panel error-state">
-      <UIcon name="i-lucide-ban" class="size-9 text-danger" />
-      <h1>Secret unavailable</h1>
-      <p>It has been revealed, deleted, or expired.</p>
-      <NuxtLink to="/" class="secondary-action">
-        <UIcon name="i-lucide-plus" class="size-4" />
-        <span>New secret</span>
+      <div class="gone-mark">
+        <BurnPastIcon name="expired" :size="44" />
+      </div>
+      <h1>This secret is gone.</h1>
+      <p>It was either viewed or expired.</p>
+      <NuxtLink to="/" class="gone-action">
+        <BurnPastIcon name="secret" :size="20" />
+        <span>Create a Secret</span>
       </NuxtLink>
+      <a href="https://github.com/thelabofferdi/BurnPast#readme" target="_blank" rel="noreferrer" class="learn-link">Learn more</a>
     </section>
   </div>
 </template>

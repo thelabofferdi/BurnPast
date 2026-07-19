@@ -12,6 +12,7 @@ export interface StoredPaste extends PasteMetadata {
   encryptedContent: string
   iv: string
   passwordHash?: string
+  revealTokenHash?: string
 }
 
 export interface CreatePasteRequest {
@@ -21,6 +22,7 @@ export interface CreatePasteRequest {
   burnAfterReading: boolean
   passwordHash?: string
   passwordSalt?: string
+  revealTokenHash?: string
 }
 
 export interface CreatePasteResponse {
@@ -31,6 +33,7 @@ export interface CreatePasteResponse {
 
 export interface RevealPasteRequest {
   passwordHash?: string
+  revealToken?: string
 }
 
 export interface RevealPasteResponse {

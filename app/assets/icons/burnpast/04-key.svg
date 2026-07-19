@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+<defs>
+  <linearGradient id="bpGrad" x1="6" y1="4" x2="18" y2="20" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FF8A48"/>
+    <stop offset="0.52" stop-color="#FF654F"/>
+    <stop offset="1" stop-color="#FF3D68"/>
+  </linearGradient>
+</defs>
+<circle cx="15.5" cy="8.5" r="3.5" stroke="#111216" stroke-width="2" />
+<circle cx="15.5" cy="8.5" r="1" fill="#111216"/>
+<path d="M12.9 11.1L8.4 15.6C7.9 16.1 7.2 16.4 6.5 16.4H5.4V17.9H6.9V19.4H8.7V17.9H10.2L13.7 14.4" stroke="#111216" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.7 11.3L13.6 12.2" stroke="url(#bpGrad)" stroke-width="2" stroke-linecap="round"/>
+</svg>

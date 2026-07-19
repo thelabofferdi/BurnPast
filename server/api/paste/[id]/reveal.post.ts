@@ -13,6 +13,14 @@ export default defineEventHandler(async (event): Promise<RevealPasteResponse> =>
   const body = await readLimitedJsonBody<RevealPasteRequest>(event, maxRequestBodySize)
   let paste = await assertNotExpired(await getStore().getPaste(id), id)
 
+  if (paste.revealTokenHash) {
+    const revealToken = assertRevealToken(body.revealToken)
+
+    if (!safeStringEqual(hashString(revealToken), paste.revealTokenHash)) {
+      throw createError({ statusCode: 403, message: 'Invalid reveal token' })
+    }
+  }
+
   if (paste.passwordProtected) {
     if (!body.passwordHash) {
       throw createError({
@@ -29,6 +37,14 @@ export default defineEventHandler(async (event): Promise<RevealPasteResponse> =>
 
   if (paste.burnAfterReading) {
     paste = await assertNotExpired(await getStore().consumePaste(id), id)
+
+    if (paste.revealTokenHash) {
+      const revealToken = assertRevealToken(body.revealToken)
+
+      if (!safeStringEqual(hashString(revealToken), paste.revealTokenHash)) {
+        throw createError({ statusCode: 403, message: 'Invalid reveal token' })
+      }
+    }
 
     if (paste.passwordProtected && !safeStringEqual(body.passwordHash || '', paste.passwordHash || '')) {
       throw createError({ statusCode: 403, message: 'Invalid password' })

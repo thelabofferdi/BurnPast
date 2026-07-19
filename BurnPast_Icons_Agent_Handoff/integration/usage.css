@@ -1,0 +1,24 @@
+.bp-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.bp-icon--sm { width: 20px; height: 20px; }
+.bp-icon--md { width: 24px; height: 24px; }
+.bp-icon--lg { width: 32px; height: 32px; }
+.bp-icon--brand { width: 40px; height: 40px; }
+
+.bp-icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.bp-icon-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 101, 79, .16);
+}

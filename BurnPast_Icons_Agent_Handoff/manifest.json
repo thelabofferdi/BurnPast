@@ -1,0 +1,117 @@
+{
+  "name": "BurnPast Icon Pack v2",
+  "style": {
+    "grid": "24x24",
+    "stroke": "2px",
+    "cap": "round",
+    "join": "round",
+    "primary": "#111216",
+    "accentGradient": [
+      "#FF8A48",
+      "#FF654F",
+      "#FF3D68"
+    ]
+  },
+  "icons": [
+    {
+      "id": "01",
+      "name": "logo",
+      "file": "01-logo.svg"
+    },
+    {
+      "id": "02",
+      "name": "flame",
+      "file": "02-flame.svg"
+    },
+    {
+      "id": "03",
+      "name": "lock",
+      "file": "03-lock.svg"
+    },
+    {
+      "id": "04",
+      "name": "key",
+      "file": "04-key.svg"
+    },
+    {
+      "id": "05",
+      "name": "shield",
+      "file": "05-shield.svg"
+    },
+    {
+      "id": "06",
+      "name": "burn",
+      "file": "06-burn.svg"
+    },
+    {
+      "id": "07",
+      "name": "reveal",
+      "file": "07-reveal.svg"
+    },
+    {
+      "id": "08",
+      "name": "secret",
+      "file": "08-secret.svg"
+    },
+    {
+      "id": "09",
+      "name": "expired",
+      "file": "09-expired.svg"
+    },
+    {
+      "id": "10",
+      "name": "link",
+      "file": "10-link.svg"
+    },
+    {
+      "id": "11",
+      "name": "copy",
+      "file": "11-copy.svg"
+    },
+    {
+      "id": "12",
+      "name": "share",
+      "file": "12-share.svg"
+    },
+    {
+      "id": "13",
+      "name": "qr-code",
+      "file": "13-qr-code.svg"
+    },
+    {
+      "id": "14",
+      "name": "download",
+      "file": "14-download.svg"
+    },
+    {
+      "id": "15",
+      "name": "upload",
+      "file": "15-upload.svg"
+    },
+    {
+      "id": "16",
+      "name": "eye",
+      "file": "16-eye.svg"
+    },
+    {
+      "id": "17",
+      "name": "eye-off",
+      "file": "17-eye-off.svg"
+    },
+    {
+      "id": "18",
+      "name": "success",
+      "file": "18-success.svg"
+    },
+    {
+      "id": "19",
+      "name": "warning",
+      "file": "19-warning.svg"
+    },
+    {
+      "id": "20",
+      "name": "close",
+      "file": "20-close.svg"
+    }
+  ]
+}

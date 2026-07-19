@@ -2,6 +2,7 @@ import type { PasteMetadata, StoredPaste } from '~/types/paste'
 
 const ID_PATTERN = /^[a-zA-Z0-9_-]{12,32}$/
 const BASE64_URL_PATTERN = /^[a-zA-Z0-9_-]+$/
+const SHA256_BASE64_URL_LENGTH = 43
 const MIN_TTL_SECONDS = 60
 const MAX_TTL_SECONDS = 30 * 24 * 60 * 60
 
@@ -48,6 +49,32 @@ export const assertPasswordFields = (passwordHash?: unknown, passwordSalt?: unkn
   if (hasHash && (!BASE64_URL_PATTERN.test(passwordHash as string) || !BASE64_URL_PATTERN.test(passwordSalt as string))) {
     throw createError({ statusCode: 400, message: 'Password verifier is malformed' })
   }
+}
+
+export const assertRevealTokenHash = (revealTokenHash?: unknown): string | undefined => {
+  if (revealTokenHash === undefined || revealTokenHash === null || revealTokenHash === '') return undefined
+
+  if (
+    typeof revealTokenHash !== 'string' ||
+    revealTokenHash.length !== SHA256_BASE64_URL_LENGTH ||
+    !BASE64_URL_PATTERN.test(revealTokenHash)
+  ) {
+    throw createError({ statusCode: 400, message: 'Reveal token verifier is malformed' })
+  }
+
+  return revealTokenHash
+}
+
+export const assertRevealToken = (revealToken?: unknown): string => {
+  if (
+    typeof revealToken !== 'string' ||
+    revealToken.length !== SHA256_BASE64_URL_LENGTH ||
+    !BASE64_URL_PATTERN.test(revealToken)
+  ) {
+    throw createError({ statusCode: 403, message: 'Invalid reveal token' })
+  }
+
+  return revealToken
 }
 
 export const getPayloadSize = (encryptedContent: string, iv: string): number => {

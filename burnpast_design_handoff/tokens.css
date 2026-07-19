@@ -1,0 +1,12 @@
+:root {
+  --bp-ink:#111216; --bp-ink-soft:#24262C; --bp-muted:#6E7078; --bp-subtle:#9699A3;
+  --bp-canvas:#FAFAF9; --bp-surface:#FFFFFF; --bp-surface-soft:#F6F6F4; --bp-line:#E8E8E4;
+  --bp-accent-start:#FF8A48; --bp-accent:#FF654F; --bp-accent-end:#FF3D68;
+  --bp-success:#1E9C77; --bp-warning:#E28A25; --bp-danger:#D94657; --bp-lavender:#8E64C7;
+  --bp-r-xs:8px; --bp-r-sm:12px; --bp-r-md:16px; --bp-r-lg:22px; --bp-r-xl:28px;
+  --bp-shadow-sm:0 1px 2px rgba(17,18,22,.04),0 8px 20px rgba(17,18,22,.04);
+  --bp-shadow-md:0 2px 8px rgba(17,18,22,.05),0 24px 60px rgba(17,18,22,.08);
+  --bp-focus:0 0 0 4px rgba(255,101,79,.16);
+  --bp-font:"SF Pro Display","SF Pro Text",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --bp-ease:cubic-bezier(.22,1,.36,1);
+}
